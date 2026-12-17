@@ -1,0 +1,17 @@
+family,cue,rates_tested,min_rate_kbps,any_pass,worst_frac_at_max_rate
+DAC 24 kHz,coh_loss,3/6/12/24,,False,0.0
+DAC 24 kHz,ild_band_db,3/6/12/24,,False,0.596875
+DAC 24 kHz,itd_env_us,3/6/12/24,24.0,True,0.909375
+DAC 24 kHz,itd_fine_us,3/6/12/24,12.0,True,1.0
+DAC 44.1 kHz,coh_loss,2.58/5.17/7.75,,False,0.0
+DAC 44.1 kHz,ild_band_db,2.58/5.17/7.75,,False,0.40625
+DAC 44.1 kHz,itd_env_us,2.58/5.17/7.75,,False,0.015625
+DAC 44.1 kHz,itd_fine_us,2.58/5.17/7.75,7.75,True,0.79375
+EnCodec,coh_loss,3/6/12,,False,0.0
+EnCodec,ild_band_db,3/6/12,,False,0.725
+EnCodec,itd_env_us,3/6/12,,False,0.075
+EnCodec,itd_fine_us,3/6/12,,False,0.75
+LC3plus,coh_loss,16/32/64,,False,0.5375
+LC3plus,ild_band_db,16/32/64,32.0,True,1.0
+LC3plus,itd_env_us,16/32/64,32.0,True,1.0
+LC3plus,itd_fine_us,16/32/64,16.0,True,1.0

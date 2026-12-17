@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Binaural listening examples: the uncoded scene and the same scene after dual-mono, one-way and joint coding with LC3plus, EnCodec and DAC.">
+<link rel="icon" href="media/dorian-icon.svg" type="image/svg+xml">
+<title>Interactive demonstration · Interaural Cue Distortion in Independently Coded Binaural Speech · DORIAN · GMETA Audio</title>
+<link rel="stylesheet" href="style.css?v=20261217">
+<script defer src="demo.js?v=20261217"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="DORIAN, a GMETA Audio project">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><use href="media/dorian-icon.svg#icon"/></svg>
+      <span class="brand-text"><strong>DORIAN</strong><small>GMETA Audio</small></span>
+    </a>
+    <nav aria-label="Study"><a href="index.html">Methods and results</a><a href="demo.html" aria-current="page">Interactive demonstration</a><a href="data.html">Data and reproducibility</a></nav>
+  </div>
+</header>
+
+<main id="main">
+  <section id="listen" class="section demo-section" aria-labelledby="listen-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Demonstration</p>
+        <h1 id="listen-title">Hear what the codec does between the ears</h1>
+        <p class="section-lede">Use stereo headphones. Start the scene and switch between <strong>Reference</strong> and <strong>Coded</strong> while it plays. At 0° most codecs sound centred in both versions. Move the talker to 45° or 90° and listen for an image that widens, blurs or drifts towards the middle.</p>
+      </div>
+
+      <div class="demo-shell">
+        <div class="board">
+          <div class="scene">
+            <div class="stagehead"><h3>Spatial scene</h3><span id="stageInfo">az 45°</span></div>
+            <canvas id="stage" aria-label="Top-down view of the listener and the talker at the selected azimuth. Positive azimuths are to the listener's left."></canvas>
+            <div class="legend" aria-label="Scene legend">
+              <span><i class="target"></i>Talker</span>
+              <span><i class="listener"></i>Head (KEMAR)</span>
+              <span><i class="coded"></i>Coded ear</span>
+            </div>
+          </div>
+
+          <div class="controls">
+            <h3>Listening conditions</h3>
+            <div class="control">
+              <label for="cond">Coding condition</label>
+              <select id="cond"></select>
+              <p class="hint" id="condNote"></p>
+            </div>
+            <div class="control">
+              <label id="azLabel">Talker azimuth</label>
+              <div class="seg" role="group" aria-labelledby="azLabel" id="az"></div>
+              <p class="hint">Positive azimuths are to the left, so the left ear is ipsilateral.</p>
+            </div>
+            <div class="control">
+              <label id="uttLabel">Utterance</label>
+              <div class="seg" role="group" aria-labelledby="uttLabel" id="utt"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="transport">
+          <button id="play" class="play"><span id="playIcon" aria-hidden="true">▶</span> <span id="playText">Play scene</span></button>
+          <div class="timeline">
+            <label class="sr" for="seek">Playback position</label>
+            <input type="range" id="seek" min="0" max="1000" value="0" step="1">
+            <span id="clock">0:00 / 0:04</span>
+          </div>
+          <div class="switch" role="group" aria-label="Compare signals">
+            <button id="ref" aria-pressed="false">Reference</button>
+            <button id="coded" aria-pressed="true">Coded</button>
+          </div>
+        </div>
+        <div class="status"><span id="status" role="status">Ready · stereo headphones recommended</span><span id="fmt">Space: play · A / B: reference / coded</span></div>
+
+        <div class="cues">
+          <div>
+            <h3>Measured at this azimuth <span class="small-label">dual-mono only</span></h3>
+            <p id="cueHelp">Means over the 20 utterances and 16 grid offsets of the main campaign, not values for this single excerpt.</p>
+          </div>
+          <div class="cue-grid">
+            <div class="cue"><b id="cueIc">–</b><span>Coherence change, 1.5–4 kHz</span></div>
+            <div class="cue"><b id="cueEnv">–</b><span>|Envelope ITD error|, 1.5–4 kHz</span></div>
+            <div class="cue"><b id="cueIld">–</b><span>|Broadband ILD error|</span></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="demo-note">Each excerpt is the first 4 s of an EARS utterance rendered with the MMHR KEMAR HRIRs at −26 dBFS and coded at grid offset 0. All conditions of one scene share one playback gain, so level differences between them are real and were not equalized. The files are lossless (FLAC): a lossy web format would add a codec of its own. The EnCodec and 24 kHz DAC models carry nothing above 12 kHz, so part of what you hear in the A/B switch is bandwidth; the article's cue metrics use 200–8000 Hz, where every codec has content. Listening here is informal; the article reports no listening test.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><use href="media/dorian-icon.svg#icon"/></svg>
+      <span><strong>DORIAN</strong> · GMETA Audio</span>
+    </div>
+    <p>Interaural Cue Distortion in Independently Coded Binaural Speech · 2026</p>
+  </div>
+</footer>
+</body>
+</html>

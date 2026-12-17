@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Supplementary material from GMETA Audio: interaural time and level cues after dual-mono coding with LC3plus, EnCodec and DAC, with binaural listening examples and the data behind every table.">
+<meta name="author" content="Brian N. A. R. Lahr, João V. C. Carlet, Ben-Hur V. Borges and Vinicius M. Pepino">
+<meta property="og:title" content="Interaural Cue Distortion in Independently Coded Binaural Speech">
+<meta property="og:description" content="How ITD, ILD and interaural coherence survive dual-mono coding with conventional and neural low-bitrate codecs.">
+<meta property="og:type" content="article">
+<link rel="icon" href="media/dorian-icon.svg" type="image/svg+xml">
+<title>Methods and results · Interaural Cue Distortion in Independently Coded Binaural Speech · DORIAN · GMETA Audio</title>
+<link rel="stylesheet" href="style.css?v=20261217">
+<script defer src="reading.js?v=20261217"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="DORIAN, a GMETA Audio project">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><use href="media/dorian-icon.svg#icon"/></svg>
+      <span class="brand-text"><strong>DORIAN</strong><small>GMETA Audio</small></span>
+    </a>
+    <nav aria-label="Study"><a href="index.html" aria-current="page">Methods and results</a><a href="demo.html">Interactive demonstration</a><a href="data.html">Data and reproducibility</a></nav>
+  </div>
+</header>
+
+<main id="main">
+
+<header class="paper-head"><div class="wrap intro">
+<div><p class="kicker">Submitted to IEEE Access · Supplementary material</p>
+<h1>Interaural Cue Distortion in Independently Coded Binaural Speech: A Mechanistic Study of Conventional and Neural Low-Bitrate Codecs</h1>
+<p class="byline">Brian N. A. R. Lahr, João V. C. Carlet, Ben-Hur V. Borges and Vinicius M. Pepino</p>
+<p class="affiliation">University of São Paulo · São Carlos, Brazil</p></div>
+<figure class="plot" id="fig-1">
+<svg class="schematic" viewBox="0 0 464 300" role="img" aria-labelledby="fig1-t">
+<title id="fig1-t">Dual-mono coding: a speech source is rendered through KEMAR HRIRs, each ear is coded by its own codec on its own frame grid, and the interaural cues of the output are compared with those of the reference.</title>
+<defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#566274"/></marker></defs>
+<g font-family="Public Sans,ui-sans-serif,system-ui,sans-serif" font-size="16" fill="#0b1b2b">
+<rect x="10" y="62" width="124" height="56" rx="4" fill="#f3f6ff" stroke="#c7d5f8"/>
+<text x="72" y="87" text-anchor="middle" font-weight="600">Speech</text>
+<text x="72" y="106" text-anchor="middle" font-size="13" fill="#566274">EARS, 20 utt.</text>
+<path d="M72 118V150" stroke="#566274" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="10" y="152" width="124" height="56" rx="4" fill="#f3f6ff" stroke="#c7d5f8"/>
+<text x="72" y="177" text-anchor="middle" font-weight="600">KEMAR HRIR</text>
+<text x="72" y="196" text-anchor="middle" font-size="13" fill="#566274">0–90°, 7 azimuths</text>
+<path d="M134 170C154 170 152 80 170 80" stroke="#566274" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+<path d="M134 190C154 190 152 232 170 232" stroke="#566274" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+<text x="148" y="98" font-size="13" fill="#566274">L</text>
+<text x="148" y="236" font-size="13" fill="#566274">R</text>
+<rect x="172" y="52" width="120" height="58" rx="4" fill="#fff" stroke="#0047e1" stroke-width="1.5"/>
+<text x="232" y="77" text-anchor="middle" font-weight="600">Codec</text>
+<g stroke="#0047e1" stroke-width="1.2"><path d="M184 92v9M198 92v9M212 92v9M226 92v9M240 92v9M254 92v9"/></g>
+<text x="282" y="101" font-size="13" fill="#0047e1" text-anchor="end">τ<tspan baseline-shift="sub" font-size="10">L</tspan></text>
+<rect x="172" y="204" width="120" height="58" rx="4" fill="#fff" stroke="#0047e1" stroke-width="1.5"/>
+<text x="232" y="229" text-anchor="middle" font-weight="600">Codec</text>
+<g stroke="#0047e1" stroke-width="1.2"><path d="M190 244v9M204 244v9M218 244v9M232 244v9M246 244v9M260 244v9"/></g>
+<text x="282" y="253" font-size="13" fill="#0047e1" text-anchor="end">τ<tspan baseline-shift="sub" font-size="10">R</tspan></text>
+<path d="M292 81C310 81 308 140 324 140" stroke="#566274" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+<path d="M292 233C310 233 308 176 324 176" stroke="#566274" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+<rect x="326" y="112" width="128" height="92" rx="4" fill="#f3f6ff" stroke="#c7d5f8"/>
+<text x="390" y="140" text-anchor="middle" font-weight="600" font-size="15">Interaural cues</text>
+<text x="390" y="162" text-anchor="middle" font-size="13" fill="#566274">ITD · ILD</text>
+<text x="390" y="180" text-anchor="middle" font-size="13" fill="#566274">coherence</text>
+<path d="M40 208V286H424V206" stroke="#9aa6b6" stroke-width="1.2" stroke-dasharray="4 4" fill="none" marker-end="url(#ar)"/>
+<text x="232" y="281" text-anchor="middle" font-size="13" fill="#566274">uncoded reference</text>
+<text x="232" y="38" text-anchor="middle" font-size="13" fill="#566274">no shared state between the ears</text>
+</g></svg>
+<figcaption>Fig. 1 · Dual-mono coding. Each ear is coded by its own instance of the codec, on its own frame grid, and the interaural cues of the output are compared with those of the uncoded binaural signal.</figcaption></figure></div></header>
+
+<div class="wrap reading">
+<aside class="contents" id="contents"><h2>Supplementary material</h2>
+<nav aria-label="Supplementary sections"><a href="#s1"><span>S1</span>Scenes and codecs</a><a href="#s2"><span>S2</span>Grids and metrics</a><a href="#s3"><span>S3</span>Per-band cues</a><a href="#s4"><span>S4</span>Interaural grid offset</a><a href="#s5"><span>S5</span>ILD compression</a><a href="#s6"><span>S6</span>Lateralization</a><a href="#s7"><span>S7</span>Bitrate guidelines</a><a href="#s8"><span>S8</span>Joint coding</a><a href="#s9"><span>S9</span>One-way link</a><a href="#s10"><span>S10</span>Quality vs. cues</a><a href="#s11"><span>S11</span>References</a></nav>
+<a class="listen-link" href="demo.html#listen">▶ &nbsp; Listen to the scenes</a></aside>
+
+<article class="study-text"><p class="summary">Earbuds and binaural hearing devices often code each ear with its own monaural codec. Nothing in such a codec constrains the differences between the ears. We measure how the <a href="#s3">interaural cues</a> survive this dual-mono coding, trace <a href="#s5">where the errors come from</a>, and show that <a href="#s10">per-ear quality metrics do not see them</a>.</p>
+
+<section id="s1" class="study"><h2><a href="#s1">S1.</a> Scenes and codecs</h2>
+<p>Speech comes from the EARS anechoic corpus [1]: 10 speakers (p011–p020), two utterances each, 4 s from the speech onset. Each utterance is convolved with the KEMAR head-related impulse responses of the MMHR-HRIR database [2] at azimuths 0, 15, 30, 45, 60, 75 and 90° (positive to the left), giving 140 scenes at −26 dBFS. The left ear is therefore the ipsilateral ear.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Codecs"><table>
+<thead><tr><th scope="col">Codec</th><th scope="col">Sampling rate</th><th scope="col">Bitrates per ear (kbit/s)</th><th scope="col">Hop / frame</th></tr></thead>
+<tbody>
+<tr><td>LC3plus [3]</td><td>48 kHz</td><td>16, 32, 64</td><td>10 ms</td></tr>
+<tr><td>EnCodec [4]</td><td>24 kHz</td><td>3, 6, 12</td><td>320 samples</td></tr>
+<tr><td>DAC [5]</td><td>24 kHz</td><td>24</td><td>320 samples</td></tr>
+<tr><td>DAC [5]</td><td>44.1 kHz</td><td>7.75</td><td>512 samples</td></tr>
+<tr><td>Identity</td><td>each rate</td><td>–</td><td>–</td></tr>
+</tbody></table></div>
+<p>The fixed delay of each codec is estimated by cross-correlation on a speech utterance and removed. Because this delay is common to both ears, an error in it would bias waveform metrics but not the interaural cues. The identity controls run through the whole pipeline and returned exactly zero error.</p>
+</section>
+
+<section id="s2" class="study"><h2><a href="#s2">S2.</a> Grids and metrics</h2>
+<p>A frame-based codec sees a different input when the signal is shifted by less than one hop. We therefore code each scene at 16 offsets uniformly spaced over one hop, applied to both ears (the <em>common grid</em>), and summarize each scene by its mean over offsets. A <em>two-dimensional grid</em> codes each ear at 8 offsets of its own and evaluates all 64 pairs, which models two devices running on independent clocks.</p>
+<h3>Interaural cues</h3>
+<ul>
+<li><strong>Fine-structure ITD</strong> from the cross-correlation in 200–700 Hz.</li>
+<li><strong>Envelope ITD</strong> from the cross-correlation of Hilbert envelopes in 1.5–4 kHz.</li>
+<li><strong>ILD</strong>, broadband (0.2–8 kHz) and in four bands.</li>
+<li><strong>Interaural coherence</strong> per band, from Welch spectra with frames of about 40 ms; its change (IC) is the output minus the reference.</li>
+</ul>
+<p>Every ITD estimate uses parabolic interpolation of the peak; positive values mean that the right ear lags. All metrics discard 20 ms at each end and use the common band 200–8000 Hz, so the codecs can be compared across sampling rates. Per-ear quality is scored with PESQ, ViSQOL v3 (speech and audio modes), STOI and SI-SDR, and the binaural pair with MBSTOI.</p>
+</section>
+
+<section id="s3" class="study"><h2><a href="#s3">S3.</a> Per-band cues in the main campaign</h2>
+<p>Low-frequency timing survives: the fine-structure ITD error stays at or below 6.4 µs for every codec except EnCodec at 6 and 3 kbit/s. The dominant distortion is a loss of interaural coherence above 1.5 kHz. EnCodec also pulls the envelope ITD towards zero, to 0.20–0.48 of its reference value, while LC3plus and DAC at 24 kbit/s keep it.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table in S3"><table>
+<thead><tr><th scope="col">Codec</th><th scope="col">IC 0.5–1.5k</th><th scope="col">IC 1.5–4k</th><th scope="col">|ITD| &lt;0.7k (µs)</th><th scope="col">|env. ITD| (µs)</th><th scope="col">env. ratio</th><th scope="col">|ILD| (dB)</th></tr></thead>
+<tbody>
+<tr><td>LC3plus 64</td><td>−0.004</td><td>−0.03</td><td>1.0</td><td>4</td><td>1.00</td><td>0.17</td></tr>
+<tr><td>LC3plus 32</td><td>−0.020</td><td>−0.15</td><td>1.6</td><td>13</td><td>0.99</td><td>0.24</td></tr>
+<tr><td>LC3plus 16</td><td>−0.127</td><td>−0.45</td><td>3.7</td><td>64</td><td>0.96</td><td>0.54</td></tr>
+<tr><td>DAC 24 kHz (24 kbit/s)</td><td>−0.010</td><td>−0.22</td><td>1.3</td><td>16</td><td>0.99</td><td>0.18</td></tr>
+<tr><td>DAC 44.1 kHz (8 kbit/s)</td><td>−0.076</td><td>−0.47</td><td>5.5</td><td>62</td><td>0.88</td><td>0.46</td></tr>
+<tr><td>EnCodec 12</td><td>−0.201</td><td>−0.63</td><td>6.4</td><td>220</td><td>0.48</td><td>0.27</td></tr>
+<tr><td>EnCodec 6</td><td>−0.404</td><td>−0.71</td><td>10.6</td><td>276</td><td>0.39</td><td>0.34</td></tr>
+<tr><td>EnCodec 3</td><td>−0.588</td><td>−0.72</td><td>21.4</td><td>353</td><td>0.20</td><td>0.39</td></tr>
+</tbody>
+<caption>Scene means over 140 scenes × 16 offsets. env. ratio: output over reference envelope ITD. Speaker-bootstrap 95 % confidence intervals are in <a href="data/campaign_summary__summary_ci.csv">summary_ci.csv</a>.</caption>
+</table></div>
+<figure class="plot plot-narrow" id="fig-2">
+<a href="figures/fig_itd_azimuth.pdf" aria-label="Open Figure 2 as PDF"><img src="figures/fig_itd_azimuth.png" loading="lazy" alt="Coherence change, envelope ITD error and broadband ILD error versus azimuth for each codec."></a>
+<figcaption><a href="figures/fig_itd_azimuth.pdf">Fig. 2 · PDF</a> Per-band cues versus azimuth. Top: coherence change in 1.5–4 kHz. Middle: absolute envelope ITD error in the same band. Bottom: absolute broadband ILD error.</figcaption></figure>
+<p>Across grid offsets, the variance of the low-band ITD error was mostly within-scene (76–88 % for the neural codecs and LC3plus at 16 kbit/s), whereas the coherence change was a property of codec and scene: the grid offset carried at most 22 % of its variance. A linear mixed model with speaker, utterance and scene as nested random effects gives the same split.</p>
+</section>
+
+<section id="s4" class="study"><h2><a href="#s4">S4.</a> Interaural grid offset</h2>
+<p>When each ear runs its own frame grid, the two phases act additively on the low-band ITD and on the broadband ILD. For the envelope ITD and the coherence above 1.5 kHz they interact: for EnCodec, and for the coherence of every codec except DAC at 24 kHz, the interaction carried 51–75 % of the within-scene variance, and mismatched phases increased the error.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table in S4"><table>
+<thead><tr><th scope="col" rowspan="2">Codec</th><th scope="colgroup" colspan="3">env. ITD (µs)</th><th scope="colgroup" colspan="3">IC 1.5–4k</th></tr>
+<tr><th scope="col">LR</th><th scope="col">equal</th><th scope="col">diff.</th><th scope="col">LR</th><th scope="col">equal</th><th scope="col">diff.</th></tr></thead>
+<tbody>
+<tr><td>LC3plus 16</td><td>0.30</td><td>64.9</td><td>70.8</td><td>0.71</td><td>0.444</td><td>0.497</td></tr>
+<tr><td>DAC 24 kHz</td><td>0.08</td><td>15.8</td><td>15.9</td><td>0.20</td><td>0.215</td><td>0.217</td></tr>
+<tr><td>DAC 44.1 kHz</td><td>0.16</td><td>63.8</td><td>64.5</td><td>0.52</td><td>0.472</td><td>0.489</td></tr>
+<tr><td>EnCodec 6</td><td>0.68</td><td>270.6</td><td>311.5</td><td>0.71</td><td>0.708</td><td>0.793</td></tr>
+<tr><td>EnCodec 3</td><td>0.73</td><td>359.9</td><td>521.8</td><td>0.75</td><td>0.722</td><td>0.812</td></tr>
+</tbody>
+<caption>8 × 8 per-ear phases, 140 scenes. LR: share of the within-scene variance due to the interaction of the two phases. Equal / diff.: mean absolute error over pairs with equal and with different phases.</caption>
+</table></div>
+</section>
+
+<section id="s5" class="study"><h2><a href="#s5">S5.</a> ILD compression</h2>
+<p>At 60–90°, every codec compressed the broadband ILD, from −0.34 dB (DAC 24 kHz) to −1.09 dB (LC3plus at 16 kbit/s), which is comparable to the ILD threshold. The per-band ILDs changed much less. LC3plus and EnCodec apply nearly the same spectral tilt to both ears: they add up to 0.5 dB below 500 Hz and remove up to 2.9 dB above 4 kHz.</p>
+<p>Head shadow makes the ipsilateral ear brighter, so the same tilt lowers its broadband level more (LC3plus at 16 kbit/s: −0.99 dB ipsilateral, +0.10 dB contralateral). The broadband ILD shrinks while the per-band ILDs are almost preserved. DAC removes more high-frequency energy from the ipsilateral ear, which is why it alone also compresses the per-band ILD. The one-way link in <a href="#s9">S9</a> confirms the mechanism.</p>
+</section>
+
+<section id="s6" class="study"><h2><a href="#s6">S6.</a> Auditory-model lateralization</h2>
+<p>A gammatone front end reads the fine-structure ITD below 1.5 kHz and the envelope ITD above it, and a lookup table built from the reference HRIRs maps each cue to an azimuth. For azimuths up to 60°, the median lateralization error predicted from the envelope ITD was:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table in S6"><table>
+<thead><tr><th scope="col">Codec</th><th scope="col">Envelope readout</th><th scope="col">Fine-structure readout</th></tr></thead>
+<tbody>
+<tr><td>LC3plus 64</td><td>0.8°</td><td>&lt; 0.4°</td></tr>
+<tr><td>DAC 24 kHz</td><td>2.4°</td><td>&lt; 0.4°</td></tr>
+<tr><td>LC3plus 32</td><td>3.0°</td><td>&lt; 0.4°</td></tr>
+<tr><td>DAC 44.1 kHz</td><td>8.0°</td><td>&lt; 0.4°</td></tr>
+<tr><td>LC3plus 16</td><td>16.4°</td><td>&lt; 0.4°</td></tr>
+<tr><td>EnCodec 12 / 6 / 3</td><td>25–28°</td><td>1.1° / 2.7° / 11.8°</td></tr>
+</tbody></table></div>
+<p>The model of Dietz et al. [6] in the Auditory Modeling Toolbox [7] (AMT 1.6.0, MATLAB R2021b) ranked the 13 coded conditions in nearly the same order: Spearman's ρ was 0.97 for the fine-structure ITD, 0.92 for the envelope ITD and 0.90 for the ILD.</p>
+</section>
+
+<section id="s7" class="study"><h2><a href="#s7">S7.</a> Bitrate guidelines</h2>
+<p>We asked, for each codec family, for the lowest tested bitrate per ear at which a cue stays within its tolerance in at least 75 % of the scene–offset cases at every azimuth from 0 to 90°.</p>
+<ul>
+<li>Only <strong>LC3plus</strong> kept the fine-structure ITD, the envelope ITD and the per-band ILD within tolerance, from 32 kbit/s per ear.</li>
+<li><strong>DAC at 24 kHz</strong> kept the timing cues from 24 kbit/s, but its per-band ILD error exceeded 1 dB in up to 40 % of the lateral cases.</li>
+<li><strong>EnCodec</strong> failed every cue at every tested rate; beyond 15°, at most 12 % of its cases kept the envelope ITD within 50 µs.</li>
+<li>No codec kept the coherence decrease within 0.04 at every azimuth.</li>
+</ul>
+<p>At 0° most codecs pass, so the guidelines are set by lateral sources. The per-azimuth pass rates are in <a href="data/jnd_rate__by_azimuth.csv">jnd_rate/by_azimuth.csv</a>.</p>
+</section>
+
+<section id="s8" class="study"><h2><a href="#s8">S8.</a> Joint coding and side information</h2>
+<p>At matched total bitrate we compared dual-mono coding with mid/side coding, with dual-mono plus per-band ILD side information (1.8 kbit/s), and with parametric cue coding in the spirit of binaural cue coding [8]. The parametric scheme codes a time- and phase-aligned downmix and sends per-band ILDs, IPDs below 1.5 kHz and one envelope time difference (2.75 kbit/s in total).</p>
+<figure class="plot plot-narrow" id="fig-3">
+<a href="figures/fig_joint_rate.pdf" aria-label="Open Figure 3 as PDF"><img src="figures/fig_joint_rate.png" loading="lazy" alt="Coherence change and envelope ITD error versus total bitrate for dual-mono, mid/side, ILD side information and parametric cue coding."></a>
+<figcaption><a href="figures/fig_joint_rate.pdf">Fig. 3 · PDF</a> Coherence change in 1.5–4 kHz (top) and envelope ITD error (bottom) versus total bitrate for both ears. Parametric cue coding sits at the floor of its own synthesis at every rate.</figcaption></figure>
+<p>ILD side information alone barely helped. Mid/side preserved some coherence but raised the ILD error to 1.6–2.6 dB. Parametric cue coding restored the coherence change to about −0.11 and the envelope ITD ratio to 1.0 for every core codec, EnCodec at 3 kbit/s included. At 5.75 kbit/s in total it lost less coherence than dual-mono LC3plus at 64 kbit/s in total. Its remaining errors are those of the parametric synthesis itself, and it does not preserve each ear's waveform.</p>
+</section>
+
+<section id="s9" class="study"><h2><a href="#s9">S9.</a> One-way link</h2>
+<p>In a one-way link, as in CROS or bimodal fittings, only one ear is coded. Coding one ear did not halve the damage: for EnCodec the coherence loss was larger (−0.81 to −0.91) than with both ears coded (−0.63 to −0.72), because with one ear intact nothing correlates the error.</p>
+<p>The one-way link exposes two mechanisms that dual-mono coding hides. The compression of the envelope ITD by EnCodec disappears (ratio 0.87–1.05), so it comes from the codec imposing a similar envelope on both ears. And the ILD error in 4–8 kHz grows, for LC3plus at 16 kbit/s from 0.78 dB to 2.7–3.0 dB, because the spectral tilt of <a href="#s5">S5</a> no longer cancels between the ears. Coding only the contralateral ear degraded the predicted lateralization less than coding only the ipsilateral ear (LC3plus 16: 6.7° versus 14.5°).</p>
+</section>
+
+<section id="s10" class="study"><h2><a href="#s10">S10.</a> Per-ear quality versus cue damage</h2>
+<p>Across codecs, every quality metric falls with bitrate, and so does the coherence. Within a codec, no metric followed the azimuth: for EnCodec at 12 kbit/s the coherence change went from −0.31 at 0° to −0.78 at 60° and the envelope ITD error from 20 to 257 µs, while PESQ stayed at 1.78–1.84, ViSQOL (speech) at 3.1–3.4 and MBSTOI at 0.80–0.87.</p>
+<figure class="plot plot-narrow" id="fig-4">
+<a href="figures/fig_dorian_azimuth.pdf" aria-label="Open Figure 4 as PDF"><img src="figures/fig_dorian_azimuth.png" loading="lazy" alt="Coherence change, ViSQOL and MBSTOI versus azimuth for each codec."></a>
+<figcaption><a href="figures/fig_dorian_azimuth.pdf">Fig. 4 · PDF</a> Coherence change in 1.5–4 kHz (top), ViSQOL in speech mode (middle) and MBSTOI (bottom) versus azimuth. The coherence loss grows towards the side while the quality metrics stay nearly flat.</figcaption></figure>
+<p>Differences in quality between codecs did not predict differences in spatial fidelity. DAC at 24 kHz scored above LC3plus at 32 kbit/s on PESQ and ViSQOL, yet the two did not differ in coherence. ViSQOL in audio mode scored EnCodec at 12 kbit/s above LC3plus at 16 kbit/s, although EnCodec lost more coherence and had about 100 µs more envelope ITD error. Monaural quality is no proxy for spatial fidelity.</p>
+<a class="action" href="demo.html#listen">Listen to the scenes</a>
+</section>
+
+<section id="s11" class="study"><h2><a href="#s11">S11.</a> References</h2>
+<ol class="refs">
+<li>J. Richter et al., “EARS: An anechoic fullband speech dataset benchmarked for speech enhancement and dereverberation,” <em>Proc. Interspeech</em>, 2024.</li>
+<li>J. Thiemann and S. van de Par, “A multiple model high-resolution head-related impulse response database for aided and unaided ears,” <em>EURASIP J. Adv. Signal Process.</em>, 2019. <a href="https://doi.org/10.1186/s13634-019-0604-x">doi:10.1186/s13634-019-0604-x</a></li>
+<li>ETSI TS 103 634, “Digital Enhanced Cordless Telecommunications (DECT); Low Complexity Communication Codec plus (LC3plus),” 2019.</li>
+<li>A. Défossez, J. Copet, G. Synnaeve and Y. Adi, “High fidelity neural audio compression,” <em>Trans. Mach. Learn. Res.</em>, 2023.</li>
+<li>R. Kumar et al., “High-fidelity audio compression with improved RVQGAN,” <em>Proc. NeurIPS</em>, 2023.</li>
+<li>M. Dietz, S. D. Ewert and V. Hohmann, “Auditory model based direction estimation of concurrent speakers from binaural signals,” <em>Speech Commun.</em>, 2011.</li>
+<li>P. Majdak, C. Hollomey and R. Baumgartner, “AMT 1.x: A toolbox for reproducible research in auditory modeling,” <em>Acta Acust.</em>, 2022.</li>
+<li>C. Faller and F. Baumgarte, “Binaural cue coding—Part II: Schemes and applications,” <em>IEEE Trans. Speech Audio Process.</em>, 2003.</li>
+</ol>
+</section>
+</article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><use href="media/dorian-icon.svg#icon"/></svg>
+      <span><strong>DORIAN</strong> · GMETA Audio</span>
+    </div>
+    <p>Interaural Cue Distortion in Independently Coded Binaural Speech · 2026</p>
+  </div>
+</footer>
+</body>
+</html>

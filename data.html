@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Summary tables behind every result of the study, as CSV files.">
+<link rel="icon" href="media/dorian-icon.svg" type="image/svg+xml">
+<title>Data and reproducibility · Interaural Cue Distortion in Independently Coded Binaural Speech · DORIAN · GMETA Audio</title>
+<link rel="stylesheet" href="style.css?v=20261217">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="DORIAN, a GMETA Audio project">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><use href="media/dorian-icon.svg#icon"/></svg>
+      <span class="brand-text"><strong>DORIAN</strong><small>GMETA Audio</small></span>
+    </a>
+    <nav aria-label="Study"><a href="index.html">Methods and results</a><a href="demo.html">Interactive demonstration</a><a href="data.html" aria-current="page">Data and reproducibility</a></nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="wrap downloads">
+<p class="kicker">Supplementary material</p>
+<h1>Data and reproducibility</h1>
+<p>Each row in these files summarizes coded binaural scenes: 20 EARS utterances from 10 speakers at 7 azimuths, coded at 16 grid offsets at −26 dBFS unless a file says otherwise. Confidence intervals come from a bootstrap that resamples speakers, because the scenes share speakers and utterances.</p>
+
+<h2>Article results</h2>
+<ul>
+<li><a download href="data/campaign_summary__summary_ci.csv">Per-band cues by codec, with 95 % confidence intervals (S3)</a></li>
+<li><a download href="data/campaign_summary__by_azimuth.csv">Per-band cues by codec and azimuth (Fig. 2)</a></li>
+<li><a download href="data/campaign_summary__vgrid.csv">Variance across grid offsets within each scene (S3)</a></li>
+<li><a download href="data/dorian_ci__variance_components.csv">Mixed-model variance components (S3)</a></li>
+<li><a download href="data/wave2_summary__j4_grid2d.csv">Two-dimensional grid: per-ear phases and their interaction (S4)</a></li>
+<li><a download href="data/wave2_summary__j8_auditory.csv">Auditory-model lateralization (S6)</a></li>
+<li><a download href="data/c10_amt__dietz_by_codec.csv">Dietz model in the Auditory Modeling Toolbox, by codec (S6)</a></li>
+<li><a download href="data/c10_amt__rank_agreement.csv">Rank agreement between the AMT model and our metrics (S6)</a></li>
+<li><a download href="data/jnd_rate__min_rate.csv">Lowest bitrate within tolerance, by cue (S7)</a></li>
+<li><a download href="data/jnd_rate__by_azimuth.csv">Share of cases within tolerance, by azimuth (S7)</a></li>
+<li><a download href="data/wave2_summary__j6_j7_joint.csv">Joint coding, side information and one-way link (S8, S9, Fig. 3)</a></li>
+<li><a download href="data/dorian_ci__quality_ci.csv">Per-ear and binaural quality with confidence intervals (S10, Fig. 4)</a></li>
+<li><a download href="data/dorian_ci__paired_diff.csv">Paired differences between codecs (S10)</a></li>
+</ul>
+
+<h2>Controls and sensitivity analyses</h2>
+<ul>
+<li><a download href="data/wave2_summary__j2_shift140.csv">Shifts by whole hops and low-level input noise</a></li>
+<li><a download href="data/wave2_summary__level20.csv">Presentation level</a></li>
+<li><a download href="data/wave2_summary__dac_rate_ladder.csv">DAC at additional bitrates</a></li>
+<li><a download href="data/wave2_summary__j5_lc3plus_frames.csv">LC3plus at 32 kHz with 2.5, 5 and 10 ms frames</a></li>
+<li><a download href="data/c3_visqol__compare.csv">ViSQOL: Python port against the official C++ build</a></li>
+</ul>
+
+<h2>Figures</h2>
+<ul>
+<li><a data-kind="PDF ↓" download href="figures/fig_itd_azimuth.pdf">Fig. 2 · Per-band cues versus azimuth</a></li>
+<li><a data-kind="PDF ↓" download href="figures/fig_joint_rate.pdf">Fig. 3 · Joint coding versus total bitrate</a></li>
+<li><a data-kind="PDF ↓" download href="figures/fig_dorian_azimuth.pdf">Fig. 4 · Coherence and quality versus azimuth</a></li>
+</ul>
+
+<h2>Listening examples</h2>
+<p>The <a href="demo.html#listen">demonstration</a> plays 102 FLAC files: 2 utterances × 3 azimuths × 17 conditions, listed in <a href="audio_manifest.json">audio_manifest.json</a>. They are excerpts of the outputs analysed in the article, at grid offset 0.</p>
+
+<h2>Code</h2>
+<p>The scripts that render the scenes, run the codecs and compute every metric will be released with the article. LC3plus is not redistributed: it is built from the ETSI reference code (TS 103 634). EnCodec and DAC are used through their public Python packages and checkpoints.</p>
+</article>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><use href="media/dorian-icon.svg#icon"/></svg>
+      <span><strong>DORIAN</strong> · GMETA Audio</span>
+    </div>
+    <p>Interaural Cue Distortion in Independently Coded Binaural Speech · 2026</p>
+  </div>
+</footer>
+</body>
+</html>

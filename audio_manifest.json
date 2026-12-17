@@ -1,0 +1,531 @@
+{
+ "utterances": [
+  {
+   "id": 0,
+   "label": "Utterance 1"
+  },
+  {
+   "id": 11,
+   "label": "Utterance 2"
+  }
+ ],
+ "azimuths": [
+  0,
+  45,
+  90
+ ],
+ "conditions": [
+  {
+   "id": "ref",
+   "label": "Reference (uncoded)",
+   "group": "Reference",
+   "note": ""
+  },
+  {
+   "id": "lc3plus_64",
+   "label": "LC3plus 64 kbit/s per ear",
+   "group": "Dual-mono",
+   "note": ""
+  },
+  {
+   "id": "lc3plus_32",
+   "label": "LC3plus 32 kbit/s per ear",
+   "group": "Dual-mono",
+   "note": ""
+  },
+  {
+   "id": "lc3plus_16",
+   "label": "LC3plus 16 kbit/s per ear",
+   "group": "Dual-mono",
+   "note": ""
+  },
+  {
+   "id": "dac_24khz",
+   "label": "DAC 24 kHz, 24 kbit/s per ear",
+   "group": "Dual-mono",
+   "note": ""
+  },
+  {
+   "id": "dac_44khz",
+   "label": "DAC 44.1 kHz, 8 kbit/s per ear",
+   "group": "Dual-mono",
+   "note": ""
+  },
+  {
+   "id": "encodec_12",
+   "label": "EnCodec 12 kbit/s per ear",
+   "group": "Dual-mono",
+   "note": ""
+  },
+  {
+   "id": "encodec_6",
+   "label": "EnCodec 6 kbit/s per ear",
+   "group": "Dual-mono",
+   "note": ""
+  },
+  {
+   "id": "encodec_3",
+   "label": "EnCodec 3 kbit/s per ear",
+   "group": "Dual-mono",
+   "note": ""
+  },
+  {
+   "id": "asymL_lc3plus_16",
+   "label": "LC3plus 16, ipsilateral ear only",
+   "group": "One-way link",
+   "note": "left ear coded"
+  },
+  {
+   "id": "asymR_lc3plus_16",
+   "label": "LC3plus 16, contralateral ear only",
+   "group": "One-way link",
+   "note": "right ear coded"
+  },
+  {
+   "id": "asymL_encodec_6",
+   "label": "EnCodec 6, ipsilateral ear only",
+   "group": "One-way link",
+   "note": "left ear coded"
+  },
+  {
+   "id": "asymR_encodec_6",
+   "label": "EnCodec 6, contralateral ear only",
+   "group": "One-way link",
+   "note": "right ear coded"
+  },
+  {
+   "id": "ms_encodec_3",
+   "label": "Mid/side, EnCodec 3 + 3 kbit/s",
+   "group": "Joint coding, 6 kbit/s in total",
+   "note": ""
+  },
+  {
+   "id": "pcue_encodec_3",
+   "label": "Parametric cues, EnCodec 3 + 2.75 kbit/s",
+   "group": "Joint coding, 6 kbit/s in total",
+   "note": ""
+  },
+  {
+   "id": "pcue_dac_24khz_q4",
+   "label": "Parametric cues, DAC 24k 3 + 2.75 kbit/s",
+   "group": "Joint coding, 6 kbit/s in total",
+   "note": ""
+  },
+  {
+   "id": "pcue_lc3plus_29",
+   "label": "Parametric cues, LC3plus 29 + 2.75 kbit/s",
+   "group": "Joint coding, 32 kbit/s in total",
+   "note": ""
+  }
+ ],
+ "files": {
+  "u0_az0_ref": {
+   "src": "audio/u0_az0_ref.flac",
+   "fs": 48000
+  },
+  "u0_az0_lc3plus_64": {
+   "src": "audio/u0_az0_lc3plus_64.flac",
+   "fs": 48000
+  },
+  "u0_az0_lc3plus_32": {
+   "src": "audio/u0_az0_lc3plus_32.flac",
+   "fs": 48000
+  },
+  "u0_az0_lc3plus_16": {
+   "src": "audio/u0_az0_lc3plus_16.flac",
+   "fs": 48000
+  },
+  "u0_az0_dac_24khz": {
+   "src": "audio/u0_az0_dac_24khz.flac",
+   "fs": 24000
+  },
+  "u0_az0_dac_44khz": {
+   "src": "audio/u0_az0_dac_44khz.flac",
+   "fs": 44100
+  },
+  "u0_az0_encodec_12": {
+   "src": "audio/u0_az0_encodec_12.flac",
+   "fs": 24000
+  },
+  "u0_az0_encodec_6": {
+   "src": "audio/u0_az0_encodec_6.flac",
+   "fs": 24000
+  },
+  "u0_az0_encodec_3": {
+   "src": "audio/u0_az0_encodec_3.flac",
+   "fs": 24000
+  },
+  "u0_az0_asymL_lc3plus_16": {
+   "src": "audio/u0_az0_asymL_lc3plus_16.flac",
+   "fs": 48000
+  },
+  "u0_az0_asymR_lc3plus_16": {
+   "src": "audio/u0_az0_asymR_lc3plus_16.flac",
+   "fs": 48000
+  },
+  "u0_az0_asymL_encodec_6": {
+   "src": "audio/u0_az0_asymL_encodec_6.flac",
+   "fs": 24000
+  },
+  "u0_az0_asymR_encodec_6": {
+   "src": "audio/u0_az0_asymR_encodec_6.flac",
+   "fs": 24000
+  },
+  "u0_az0_ms_encodec_3": {
+   "src": "audio/u0_az0_ms_encodec_3.flac",
+   "fs": 24000
+  },
+  "u0_az0_pcue_encodec_3": {
+   "src": "audio/u0_az0_pcue_encodec_3.flac",
+   "fs": 24000
+  },
+  "u0_az0_pcue_dac_24khz_q4": {
+   "src": "audio/u0_az0_pcue_dac_24khz_q4.flac",
+   "fs": 24000
+  },
+  "u0_az0_pcue_lc3plus_29": {
+   "src": "audio/u0_az0_pcue_lc3plus_29.flac",
+   "fs": 48000
+  },
+  "u0_az45_ref": {
+   "src": "audio/u0_az45_ref.flac",
+   "fs": 48000
+  },
+  "u0_az45_lc3plus_64": {
+   "src": "audio/u0_az45_lc3plus_64.flac",
+   "fs": 48000
+  },
+  "u0_az45_lc3plus_32": {
+   "src": "audio/u0_az45_lc3plus_32.flac",
+   "fs": 48000
+  },
+  "u0_az45_lc3plus_16": {
+   "src": "audio/u0_az45_lc3plus_16.flac",
+   "fs": 48000
+  },
+  "u0_az45_dac_24khz": {
+   "src": "audio/u0_az45_dac_24khz.flac",
+   "fs": 24000
+  },
+  "u0_az45_dac_44khz": {
+   "src": "audio/u0_az45_dac_44khz.flac",
+   "fs": 44100
+  },
+  "u0_az45_encodec_12": {
+   "src": "audio/u0_az45_encodec_12.flac",
+   "fs": 24000
+  },
+  "u0_az45_encodec_6": {
+   "src": "audio/u0_az45_encodec_6.flac",
+   "fs": 24000
+  },
+  "u0_az45_encodec_3": {
+   "src": "audio/u0_az45_encodec_3.flac",
+   "fs": 24000
+  },
+  "u0_az45_asymL_lc3plus_16": {
+   "src": "audio/u0_az45_asymL_lc3plus_16.flac",
+   "fs": 48000
+  },
+  "u0_az45_asymR_lc3plus_16": {
+   "src": "audio/u0_az45_asymR_lc3plus_16.flac",
+   "fs": 48000
+  },
+  "u0_az45_asymL_encodec_6": {
+   "src": "audio/u0_az45_asymL_encodec_6.flac",
+   "fs": 24000
+  },
+  "u0_az45_asymR_encodec_6": {
+   "src": "audio/u0_az45_asymR_encodec_6.flac",
+   "fs": 24000
+  },
+  "u0_az45_ms_encodec_3": {
+   "src": "audio/u0_az45_ms_encodec_3.flac",
+   "fs": 24000
+  },
+  "u0_az45_pcue_encodec_3": {
+   "src": "audio/u0_az45_pcue_encodec_3.flac",
+   "fs": 24000
+  },
+  "u0_az45_pcue_dac_24khz_q4": {
+   "src": "audio/u0_az45_pcue_dac_24khz_q4.flac",
+   "fs": 24000
+  },
+  "u0_az45_pcue_lc3plus_29": {
+   "src": "audio/u0_az45_pcue_lc3plus_29.flac",
+   "fs": 48000
+  },
+  "u0_az90_ref": {
+   "src": "audio/u0_az90_ref.flac",
+   "fs": 48000
+  },
+  "u0_az90_lc3plus_64": {
+   "src": "audio/u0_az90_lc3plus_64.flac",
+   "fs": 48000
+  },
+  "u0_az90_lc3plus_32": {
+   "src": "audio/u0_az90_lc3plus_32.flac",
+   "fs": 48000
+  },
+  "u0_az90_lc3plus_16": {
+   "src": "audio/u0_az90_lc3plus_16.flac",
+   "fs": 48000
+  },
+  "u0_az90_dac_24khz": {
+   "src": "audio/u0_az90_dac_24khz.flac",
+   "fs": 24000
+  },
+  "u0_az90_dac_44khz": {
+   "src": "audio/u0_az90_dac_44khz.flac",
+   "fs": 44100
+  },
+  "u0_az90_encodec_12": {
+   "src": "audio/u0_az90_encodec_12.flac",
+   "fs": 24000
+  },
+  "u0_az90_encodec_6": {
+   "src": "audio/u0_az90_encodec_6.flac",
+   "fs": 24000
+  },
+  "u0_az90_encodec_3": {
+   "src": "audio/u0_az90_encodec_3.flac",
+   "fs": 24000
+  },
+  "u0_az90_asymL_lc3plus_16": {
+   "src": "audio/u0_az90_asymL_lc3plus_16.flac",
+   "fs": 48000
+  },
+  "u0_az90_asymR_lc3plus_16": {
+   "src": "audio/u0_az90_asymR_lc3plus_16.flac",
+   "fs": 48000
+  },
+  "u0_az90_asymL_encodec_6": {
+   "src": "audio/u0_az90_asymL_encodec_6.flac",
+   "fs": 24000
+  },
+  "u0_az90_asymR_encodec_6": {
+   "src": "audio/u0_az90_asymR_encodec_6.flac",
+   "fs": 24000
+  },
+  "u0_az90_ms_encodec_3": {
+   "src": "audio/u0_az90_ms_encodec_3.flac",
+   "fs": 24000
+  },
+  "u0_az90_pcue_encodec_3": {
+   "src": "audio/u0_az90_pcue_encodec_3.flac",
+   "fs": 24000
+  },
+  "u0_az90_pcue_dac_24khz_q4": {
+   "src": "audio/u0_az90_pcue_dac_24khz_q4.flac",
+   "fs": 24000
+  },
+  "u0_az90_pcue_lc3plus_29": {
+   "src": "audio/u0_az90_pcue_lc3plus_29.flac",
+   "fs": 48000
+  },
+  "u11_az0_ref": {
+   "src": "audio/u11_az0_ref.flac",
+   "fs": 48000
+  },
+  "u11_az0_lc3plus_64": {
+   "src": "audio/u11_az0_lc3plus_64.flac",
+   "fs": 48000
+  },
+  "u11_az0_lc3plus_32": {
+   "src": "audio/u11_az0_lc3plus_32.flac",
+   "fs": 48000
+  },
+  "u11_az0_lc3plus_16": {
+   "src": "audio/u11_az0_lc3plus_16.flac",
+   "fs": 48000
+  },
+  "u11_az0_dac_24khz": {
+   "src": "audio/u11_az0_dac_24khz.flac",
+   "fs": 24000
+  },
+  "u11_az0_dac_44khz": {
+   "src": "audio/u11_az0_dac_44khz.flac",
+   "fs": 44100
+  },
+  "u11_az0_encodec_12": {
+   "src": "audio/u11_az0_encodec_12.flac",
+   "fs": 24000
+  },
+  "u11_az0_encodec_6": {
+   "src": "audio/u11_az0_encodec_6.flac",
+   "fs": 24000
+  },
+  "u11_az0_encodec_3": {
+   "src": "audio/u11_az0_encodec_3.flac",
+   "fs": 24000
+  },
+  "u11_az0_asymL_lc3plus_16": {
+   "src": "audio/u11_az0_asymL_lc3plus_16.flac",
+   "fs": 48000
+  },
+  "u11_az0_asymR_lc3plus_16": {
+   "src": "audio/u11_az0_asymR_lc3plus_16.flac",
+   "fs": 48000
+  },
+  "u11_az0_asymL_encodec_6": {
+   "src": "audio/u11_az0_asymL_encodec_6.flac",
+   "fs": 24000
+  },
+  "u11_az0_asymR_encodec_6": {
+   "src": "audio/u11_az0_asymR_encodec_6.flac",
+   "fs": 24000
+  },
+  "u11_az0_ms_encodec_3": {
+   "src": "audio/u11_az0_ms_encodec_3.flac",
+   "fs": 24000
+  },
+  "u11_az0_pcue_encodec_3": {
+   "src": "audio/u11_az0_pcue_encodec_3.flac",
+   "fs": 24000
+  },
+  "u11_az0_pcue_dac_24khz_q4": {
+   "src": "audio/u11_az0_pcue_dac_24khz_q4.flac",
+   "fs": 24000
+  },
+  "u11_az0_pcue_lc3plus_29": {
+   "src": "audio/u11_az0_pcue_lc3plus_29.flac",
+   "fs": 48000
+  },
+  "u11_az45_ref": {
+   "src": "audio/u11_az45_ref.flac",
+   "fs": 48000
+  },
+  "u11_az45_lc3plus_64": {
+   "src": "audio/u11_az45_lc3plus_64.flac",
+   "fs": 48000
+  },
+  "u11_az45_lc3plus_32": {
+   "src": "audio/u11_az45_lc3plus_32.flac",
+   "fs": 48000
+  },
+  "u11_az45_lc3plus_16": {
+   "src": "audio/u11_az45_lc3plus_16.flac",
+   "fs": 48000
+  },
+  "u11_az45_dac_24khz": {
+   "src": "audio/u11_az45_dac_24khz.flac",
+   "fs": 24000
+  },
+  "u11_az45_dac_44khz": {
+   "src": "audio/u11_az45_dac_44khz.flac",
+   "fs": 44100
+  },
+  "u11_az45_encodec_12": {
+   "src": "audio/u11_az45_encodec_12.flac",
+   "fs": 24000
+  },
+  "u11_az45_encodec_6": {
+   "src": "audio/u11_az45_encodec_6.flac",
+   "fs": 24000
+  },
+  "u11_az45_encodec_3": {
+   "src": "audio/u11_az45_encodec_3.flac",
+   "fs": 24000
+  },
+  "u11_az45_asymL_lc3plus_16": {
+   "src": "audio/u11_az45_asymL_lc3plus_16.flac",
+   "fs": 48000
+  },
+  "u11_az45_asymR_lc3plus_16": {
+   "src": "audio/u11_az45_asymR_lc3plus_16.flac",
+   "fs": 48000
+  },
+  "u11_az45_asymL_encodec_6": {
+   "src": "audio/u11_az45_asymL_encodec_6.flac",
+   "fs": 24000
+  },
+  "u11_az45_asymR_encodec_6": {
+   "src": "audio/u11_az45_asymR_encodec_6.flac",
+   "fs": 24000
+  },
+  "u11_az45_ms_encodec_3": {
+   "src": "audio/u11_az45_ms_encodec_3.flac",
+   "fs": 24000
+  },
+  "u11_az45_pcue_encodec_3": {
+   "src": "audio/u11_az45_pcue_encodec_3.flac",
+   "fs": 24000
+  },
+  "u11_az45_pcue_dac_24khz_q4": {
+   "src": "audio/u11_az45_pcue_dac_24khz_q4.flac",
+   "fs": 24000
+  },
+  "u11_az45_pcue_lc3plus_29": {
+   "src": "audio/u11_az45_pcue_lc3plus_29.flac",
+   "fs": 48000
+  },
+  "u11_az90_ref": {
+   "src": "audio/u11_az90_ref.flac",
+   "fs": 48000
+  },
+  "u11_az90_lc3plus_64": {
+   "src": "audio/u11_az90_lc3plus_64.flac",
+   "fs": 48000
+  },
+  "u11_az90_lc3plus_32": {
+   "src": "audio/u11_az90_lc3plus_32.flac",
+   "fs": 48000
+  },
+  "u11_az90_lc3plus_16": {
+   "src": "audio/u11_az90_lc3plus_16.flac",
+   "fs": 48000
+  },
+  "u11_az90_dac_24khz": {
+   "src": "audio/u11_az90_dac_24khz.flac",
+   "fs": 24000
+  },
+  "u11_az90_dac_44khz": {
+   "src": "audio/u11_az90_dac_44khz.flac",
+   "fs": 44100
+  },
+  "u11_az90_encodec_12": {
+   "src": "audio/u11_az90_encodec_12.flac",
+   "fs": 24000
+  },
+  "u11_az90_encodec_6": {
+   "src": "audio/u11_az90_encodec_6.flac",
+   "fs": 24000
+  },
+  "u11_az90_encodec_3": {
+   "src": "audio/u11_az90_encodec_3.flac",
+   "fs": 24000
+  },
+  "u11_az90_asymL_lc3plus_16": {
+   "src": "audio/u11_az90_asymL_lc3plus_16.flac",
+   "fs": 48000
+  },
+  "u11_az90_asymR_lc3plus_16": {
+   "src": "audio/u11_az90_asymR_lc3plus_16.flac",
+   "fs": 48000
+  },
+  "u11_az90_asymL_encodec_6": {
+   "src": "audio/u11_az90_asymL_encodec_6.flac",
+   "fs": 24000
+  },
+  "u11_az90_asymR_encodec_6": {
+   "src": "audio/u11_az90_asymR_encodec_6.flac",
+   "fs": 24000
+  },
+  "u11_az90_ms_encodec_3": {
+   "src": "audio/u11_az90_ms_encodec_3.flac",
+   "fs": 24000
+  },
+  "u11_az90_pcue_encodec_3": {
+   "src": "audio/u11_az90_pcue_encodec_3.flac",
+   "fs": 24000
+  },
+  "u11_az90_pcue_dac_24khz_q4": {
+   "src": "audio/u11_az90_pcue_dac_24khz_q4.flac",
+   "fs": 24000
+  },
+  "u11_az90_pcue_lc3plus_29": {
+   "src": "audio/u11_az90_pcue_lc3plus_29.flac",
+   "fs": 48000
+  }
+ }
+}
