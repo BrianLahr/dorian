@@ -1,0 +1,37 @@
+family,cue,min_rate,min_rate_lateral_tol,min_rate_at_0,min_rate_at_45,borderline_cells
+DAC 24 kHz,coh_loss,,,,,
+DAC 24 kHz,ild_band_db,,12.0,6.0,24.0,
+DAC 24 kHz,itd_env_us,24.0,12.0,3.0,12.0,
+DAC 24 kHz,itd_fine_us,12.0,6.0,3.0,6.0,
+DAC 44.1 kHz,coh_loss,,,,,
+DAC 44.1 kHz,ild_band_db,,7.75,5.17,,
+DAC 44.1 kHz,itd_env_us,,,2.58,,
+DAC 44.1 kHz,itd_fine_us,7.75,7.75,5.17,7.75,
+EnCodec,coh_loss,,,,,
+EnCodec,ild_band_db,24.0,6.0,3.0,12.0,12:0.31; 24:0.41
+EnCodec,itd_env_us,,,3.0,,
+EnCodec,itd_fine_us,12.0,12.0,12.0,12.0,12:0.40
+G.722,coh_loss,,64.0,64.0,64.0,64:0.14
+G.722,ild_band_db,,64.0,64.0,64.0,
+G.722,itd_env_us,64.0,64.0,64.0,64.0,
+G.722,itd_fine_us,64.0,64.0,64.0,64.0,
+LC3 48 kHz,coh_loss,,64.0,64.0,64.0,
+LC3 48 kHz,ild_band_db,32.0,32.0,32.0,32.0,
+LC3 48 kHz,itd_env_us,32.0,32.0,32.0,32.0,
+LC3 48 kHz,itd_fine_us,32.0,32.0,32.0,32.0,
+LC3 LE Audio,coh_loss,80.0,80.0,80.0,80.0,
+LC3 LE Audio,ild_band_db,32.0,32.0,32.0,32.0,
+LC3 LE Audio,itd_env_us,32.0,32.0,32.0,32.0,
+LC3 LE Audio,itd_fine_us,32.0,32.0,32.0,32.0,
+LC3plus,coh_loss,,64.0,64.0,64.0,
+LC3plus,ild_band_db,24.0,16.0,16.0,24.0,
+LC3plus,itd_env_us,24.0,24.0,16.0,24.0,24:0.57
+LC3plus,itd_fine_us,16.0,16.0,16.0,16.0,
+Lyra,coh_loss,,,,,
+Lyra,ild_band_db,,,,,
+Lyra,itd_env_us,,,,,
+Lyra,itd_fine_us,,,,,
+Opus,coh_loss,,,,,
+Opus,ild_band_db,,12.0,12.0,,12:0.58
+Opus,itd_env_us,12.0,12.0,12.0,12.0,
+Opus,itd_fine_us,24.0,12.0,12.0,24.0,

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="Binaural listening examples: the uncoded scene and the same scene after dual-mono, one-way and joint coding with LC3plus, EnCodec and DAC.">
+<meta name="description" content="Binaural listening examples: the uncoded scene and the same scene after dual-mono coding with LC3plus, LC3, Opus, G.722, DAC, EnCodec and Lyra at every tested rate, after a one-way link and after joint coding.">
 <link rel="icon" href="media/dorian-icon.svg" type="image/svg+xml">
 <title>Interactive demonstration · Interaural Cue Distortion in Independently Coded Binaural Speech · DORIAN · GMETA Audio</title>
-<link rel="stylesheet" href="style.css?v=20261217">
-<script defer src="demo.js?v=20261217"></script>
+<link rel="stylesheet" href="style.css?v=20261223">
+<script defer src="demo.js?v=20261223"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -29,28 +29,54 @@
       <div class="section-head">
         <p class="kicker">Demonstration</p>
         <h1 id="listen-title">Hear what the codec does between the ears</h1>
-        <p class="section-lede">Use stereo headphones. Start the scene and switch between <strong>Reference</strong> and <strong>Coded</strong> while it plays. At 0° most codecs sound centred in both versions. Move the talker to 45° or 90° and listen for an image that widens, blurs or drifts towards the middle.</p>
+        <p class="section-lede">Use stereo headphones. Start the scene and switch between <strong>Reference</strong> and <strong>Coded</strong> while it plays; changing the codec, the rate or the azimuth keeps the playback position. At 0° most codecs sound centred in both versions. Move the talker to 45° or more and listen for an image that widens, blurs or drifts towards the middle.</p>
       </div>
 
       <div class="demo-shell">
+        <div class="modebar">
+          <div class="seg" role="group" aria-label="Coding scheme" id="mode"></div>
+          <span class="small-label" id="count"></span>
+        </div>
         <div class="board">
           <div class="scene">
             <div class="stagehead"><h3>Spatial scene</h3><span id="stageInfo">az 45°</span></div>
-            <canvas id="stage" aria-label="Top-down view of the listener and the talker at the selected azimuth. Positive azimuths are to the listener's left."></canvas>
+            <canvas id="stage" aria-hidden="true"></canvas>
             <div class="legend" aria-label="Scene legend">
-              <span><i class="target"></i>Talker</span>
+              <span><i class="target"></i>Talker (click a position)</span>
               <span><i class="listener"></i>Head (KEMAR)</span>
               <span><i class="coded"></i>Coded ear</span>
             </div>
           </div>
 
           <div class="controls">
-            <h3>Listening conditions</h3>
-            <div class="control">
-              <label for="cond">Coding condition</label>
-              <select id="cond"></select>
-              <p class="hint" id="condNote"></p>
+            <div id="pane-dm" class="pane">
+              <div class="control">
+                <label id="famLabel">Codec</label>
+                <div class="chips" role="group" aria-labelledby="famLabel" id="fam"></div>
+              </div>
+              <div class="control">
+                <label id="rateLabel">Bitrate per ear <output id="rateOut"></output></label>
+                <div class="ladder" role="group" aria-labelledby="rateLabel" id="rate"></div>
+              </div>
             </div>
+            <div id="pane-ow" class="pane" hidden>
+              <div class="control">
+                <label for="owCodec">Codec in the coded path</label>
+                <select id="owCodec"></select>
+              </div>
+              <div class="control">
+                <label id="sideLabel">Coded ear</label>
+                <div class="seg" role="group" aria-labelledby="sideLabel" id="side"></div>
+                <p class="hint">The other ear reaches the listener uncoded, as when two hearing devices exchange their microphone signals.</p>
+              </div>
+            </div>
+            <div id="pane-jc" class="pane" hidden>
+              <div class="control">
+                <label id="jcLabel">Scheme at matched total rate</label>
+                <div class="chips chips-col" role="group" aria-labelledby="jcLabel" id="jc"></div>
+              </div>
+            </div>
+            <p class="hint" id="condNote"></p>
             <div class="control">
               <label id="azLabel">Talker azimuth</label>
               <div class="seg" role="group" aria-labelledby="azLabel" id="az"></div>
@@ -75,22 +101,27 @@
             <button id="coded" aria-pressed="true">Coded</button>
           </div>
         </div>
-        <div class="status"><span id="status" role="status">Ready · stereo headphones recommended</span><span id="fmt">Space: play · A / B: reference / coded</span></div>
+        <div class="status"><span id="status" role="status">Ready · stereo headphones recommended</span><span id="fmt">Space: play · A / B: reference / coded · ← →: azimuth · ↑ ↓: rate</span></div>
 
         <div class="cues">
-          <div>
-            <h3>Measured at this azimuth <span class="small-label">dual-mono only</span></h3>
-            <p id="cueHelp">Means over the 20 utterances and 16 grid offsets of the main campaign, not values for this single excerpt.</p>
+          <div class="cue-head">
+            <h3 id="cueTitle">Measured at this azimuth</h3>
+            <p id="cueHelp"></p>
+            <figure class="spark" id="sparkBox">
+              <svg id="spark" role="img" aria-labelledby="sparkCap"></svg>
+              <figcaption id="sparkCap">Coherence change in 1.5–4 kHz versus azimuth (dashed: tolerance 0.04).</figcaption>
+            </figure>
           </div>
-          <div class="cue-grid">
-            <div class="cue"><b id="cueIc">–</b><span>Coherence change, 1.5–4 kHz</span></div>
-            <div class="cue"><b id="cueEnv">–</b><span>|Envelope ITD error|, 1.5–4 kHz</span></div>
-            <div class="cue"><b id="cueIld">–</b><span>|Broadband ILD error|</span></div>
-          </div>
+          <div class="cue-grid" id="cueGrid"></div>
         </div>
       </div>
 
-      <p class="demo-note">Each excerpt is the first 4 s of an EARS utterance rendered with the MMHR KEMAR HRIRs at −26 dBFS and coded at grid offset 0. All conditions of one scene share one playback gain, so level differences between them are real and were not equalized. The files are lossless (FLAC): a lossy web format would add a codec of its own. The EnCodec and 24 kHz DAC models carry nothing above 12 kHz, so part of what you hear in the A/B switch is bandwidth; the article's cue metrics use 200–8000 Hz, where every codec has content. Listening here is informal; the article reports no listening test.</p>
+      <details class="demo-table">
+        <summary>All dual-mono conditions as a table (cue-fidelity verdicts of Table M2)</summary>
+        <div class="scroll"><table id="verdicts"></table></div>
+      </details>
+
+      <p class="demo-note">Each excerpt is the first 4 s of an EARS utterance rendered with the MMHR KEMAR HRIRs at −26 dBFS and coded at grid offset 0, at the codec's own sampling rate. All conditions of one scene share one playback gain, so level differences between them are real and were not equalized. The files are lossless (FLAC): a lossy web format would add a codec of its own. Several codecs carry no content above 8 kHz (G.722, Lyra, LC3 16_2, Opus at 12 kbit/s and the capped Opus settings) or 12 kHz (EnCodec, DAC at 24 kHz), so part of what you hear in the A/B switch is bandwidth; the article's cue metrics use 200–8000 Hz, where every codec has content except narrowband Opus (above 4 kHz) and G.722 (above 7 kHz). The measured values are means over the 140 scenes of the campaign, not values for the excerpt you hear. The reverberant CEC2 scenes (Supp. S3.16) are not offered here, because no licence for redistributing their audio was found; their results are on the <a href="index.html#s3-16">results page</a>. Listening here is informal; the article reports no listening test.</p>
     </div>
   </section>
 </main>

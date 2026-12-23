@@ -7,7 +7,7 @@
 <meta name="description" content="Summary tables behind every result of the study, as CSV files.">
 <link rel="icon" href="media/dorian-icon.svg" type="image/svg+xml">
 <title>Data and reproducibility · Interaural Cue Distortion in Independently Coded Binaural Speech · DORIAN · GMETA Audio</title>
-<link rel="stylesheet" href="style.css?v=20261217">
+<link rel="stylesheet" href="style.css?v=20261223">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,46 +26,55 @@
 <article class="wrap downloads">
 <p class="kicker">Supplementary material</p>
 <h1>Data and reproducibility</h1>
-<p>Each row in these files summarizes coded binaural scenes: 20 EARS utterances from 10 speakers at 7 azimuths, coded at 16 grid offsets at −26 dBFS unless a file says otherwise. Confidence intervals come from a bootstrap that resamples speakers, because the scenes share speakers and utterances.</p>
+<p>Each row in these files summarizes coded binaural scenes: 20 EARS utterances from 10 speakers at 7 azimuths, coded at 16 grid offsets at −26 dBFS unless a file says otherwise. Confidence intervals come from a bootstrap that resamples speakers, because the scenes share speakers and utterances. The section numbers refer to the supplementary material (S) and the main text (M). The complete per-scene tables and the code are archived at Zenodo, <a href="https://doi.org/10.5281/zenodo.25537398">doi:10.5281/zenodo.25537398</a>.</p>
 
-<h2>Article results</h2>
+<h2>Main campaign and cue fidelity</h2>
 <ul>
-<li><a download href="data/campaign_summary__summary_ci.csv">Per-band cues by codec, with 95 % confidence intervals (S3)</a></li>
-<li><a download href="data/campaign_summary__by_azimuth.csv">Per-band cues by codec and azimuth (Fig. 2)</a></li>
-<li><a download href="data/campaign_summary__vgrid.csv">Variance across grid offsets within each scene (S3)</a></li>
-<li><a download href="data/dorian_ci__variance_components.csv">Mixed-model variance components (S3)</a></li>
-<li><a download href="data/wave2_summary__j4_grid2d.csv">Two-dimensional grid: per-ear phases and their interaction (S4)</a></li>
-<li><a download href="data/wave2_summary__j8_auditory.csv">Auditory-model lateralization (S6)</a></li>
-<li><a download href="data/c10_amt__dietz_by_codec.csv">Dietz model in the Auditory Modeling Toolbox, by codec (S6)</a></li>
-<li><a download href="data/c10_amt__rank_agreement.csv">Rank agreement between the AMT model and our metrics (S6)</a></li>
-<li><a download href="data/jnd_rate__min_rate.csv">Lowest bitrate within tolerance, by cue (S7)</a></li>
-<li><a download href="data/jnd_rate__by_azimuth.csv">Share of cases within tolerance, by azimuth (S7)</a></li>
-<li><a download href="data/wave2_summary__j6_j7_joint.csv">Joint coding, side information and one-way link (S8, S9, Fig. 3)</a></li>
-<li><a download href="data/dorian_ci__quality_ci.csv">Per-ear and binaural quality with confidence intervals (S10, Fig. 4)</a></li>
-<li><a download href="data/dorian_ci__paired_diff.csv">Paired differences between codecs (S10)</a></li>
+<li><a download href="data/rev31_campaign_by_azimuth.csv">Per-band cues by codec and azimuth, all codecs (Table M1, Fig. M1, S3.1)</a></li>
+<li><a download href="data/rev31_speaker_t.csv">Speaker means with t intervals over the 10 speakers (S3.1)</a></li>
+<li><a download href="data/rev31_pair_tost.csv">Paired codec comparisons and equivalence tests (S3.1, S3.19)</a></li>
+<li><a download href="data/rev3_vgrid.csv">Share of variance carried by the grid offset, V<sub>grid</sub> (Table M1, S3.2)</a></li>
+<li><a download href="data/rev3_refcoh_by_az.csv">Coherence of the uncoded references by azimuth (S3.10)</a></li>
+<li><a download href="data/rev31_jnd_cells.csv">Share of cases within tolerance per codec, rate, cue and azimuth, with bootstrap shares (Table M2, S3.10)</a></li>
+<li><a download href="data/rev31_jnd_minrate.csv">Lowest passing rate per cue, midline, scaled and at 0° (Table M2, S3.10)</a></li>
+<li><a download href="data/rev3_coh_tol_sweep.csv">Coherence tolerance sweep (Fig. M2, S3.10)</a></li>
+<li><a download href="data/rev3_delay.csv">Codec delays, sampling rates and hops (S2.1)</a></li>
 </ul>
+<p class="hint">In <code>rev31_jnd_cells.csv</code> and <code>rev31_jnd_minrate.csv</code>, the columns for the scaled tolerance (<code>worst_frac_lateral_tol</code>, <code>pass_lateral_tol</code>, <code>min_rate_lateral_tol</code>) also scale the coherence tolerance, whereas the article leaves it unscaled; for the coherence, read the midline columns, as the explorer on the results page does.</p>
 
-<h2>Controls and sensitivity analyses</h2>
+<h2>Mechanisms, models and further conditions</h2>
 <ul>
-<li><a download href="data/wave2_summary__j2_shift140.csv">Shifts by whole hops and low-level input noise</a></li>
-<li><a download href="data/wave2_summary__level20.csv">Presentation level</a></li>
-<li><a download href="data/wave2_summary__dac_rate_ladder.csv">DAC at additional bitrates</a></li>
-<li><a download href="data/wave2_summary__j5_lc3plus_frames.csv">LC3plus at 32 kHz with 2.5, 5 and 10 ms frames</a></li>
-<li><a download href="data/c3_visqol__compare.csv">ViSQOL: Python port against the official C++ build</a></li>
+<li><a download href="data/c1_lateral_rev_c1_by_run_az.csv">Auditory-model lateralization errors by codec and azimuth (Fig. M3, S3.11)</a></li>
+<li><a download href="data/rev3_dietz_absolute.csv">Dietz model in the Auditory Modeling Toolbox against our metrics (S3.11)</a></li>
+<li><a download href="data/rev3_joint_tabV.csv">Joint coding and side information against the criterion of Table M2 (Fig. M4, S3.12)</a></li>
+<li><a download href="data/supp_S3-13_oneway.csv">One-way link: ipsilateral, contralateral and both ears coded (Table S3.13)</a></li>
+<li><a download href="data/rev3_lyra_oneway.csv">One-way link, Lyra at 6 kbit/s (S3.13, S3.18)</a></li>
+<li><a download href="data/dorian_quality_by_azimuth.csv">Per-ear and binaural quality by codec and azimuth (Fig. M5, S3.14)</a></li>
+<li><a download href="data/dorian_quality_spearman.csv">Rank correlation of quality metrics with azimuth and cues (S3.14)</a></li>
+<li><a download href="data/rev31_h5_contrasts.csv">Contrasts of each azimuth against 0°, Holm-corrected (S3.14)</a></li>
+<li><a download href="data/rev3_lyra_main.csv">Lyra: per-band cues with confidence intervals (S3.18)</a></li>
+<li><a download href="data/rev3_lyra_jnd.csv">Lyra: cue fidelity per rate (S3.18)</a></li>
+<li><a download href="data/rev3_lc3le_main.csv">LC3 in the LE Audio configurations: per-band cues with confidence intervals (S3.19)</a></li>
+<li><a download href="data/rev3_lc3le_jnd.csv">LC3: cue fidelity per setting (S3.19)</a></li>
 </ul>
 
 <h2>Figures</h2>
 <ul>
-<li><a data-kind="PDF ↓" download href="figures/fig_itd_azimuth.pdf">Fig. 2 · Per-band cues versus azimuth</a></li>
-<li><a data-kind="PDF ↓" download href="figures/fig_joint_rate.pdf">Fig. 3 · Joint coding versus total bitrate</a></li>
-<li><a data-kind="PDF ↓" download href="figures/fig_dorian_azimuth.pdf">Fig. 4 · Coherence and quality versus azimuth</a></li>
+<li><a data-kind="PDF ↓" download href="figures/fig_itd_azimuth.pdf">Fig. M1 · Per-band cues versus azimuth</a></li>
+<li><a data-kind="PDF ↓" download href="figures/fig_tolerance.pdf">Fig. M2 · Coherence decrease against tolerance</a></li>
+<li><a data-kind="PDF ↓" download href="figures/fig_lateral.pdf">Fig. M3 · Predicted lateralization error</a></li>
+<li><a data-kind="PDF ↓" download href="figures/fig_joint_rate.pdf">Fig. M4 · Joint coding versus total bitrate</a></li>
+<li><a data-kind="PDF ↓" download href="figures/fig_dorian_azimuth.pdf">Fig. M5 · Coherence and quality versus azimuth</a></li>
+<li><a data-kind="PDF ↓" download href="figures/fig_emobiq.pdf">Fig. S1 · eMoBi-Q components</a></li>
+<li><a data-kind="PDF ↓" download href="figures/fig_cec2.pdf">Fig. S2 · Reverberant and noisy CEC2 scenes</a></li>
+<li><a data-kind="PDF ↓" download href="figures/fig_hl.pdf">Fig. S3 · HASPI for impaired hearing</a></li>
 </ul>
 
 <h2>Listening examples</h2>
-<p>The <a href="demo.html#listen">demonstration</a> plays 102 FLAC files: 2 utterances × 3 azimuths × 17 conditions, listed in <a href="audio_manifest.json">audio_manifest.json</a>. They are excerpts of the outputs analysed in the article, at grid offset 0.</p>
+<p>The <a href="demo.html#listen">demonstration</a> plays 674 FLAC files listed in <a href="audio_manifest.json">audio_manifest.json</a>: the reference and all 30 dual-mono conditions of the campaign and its rate ladders at 7 azimuths, and 32 one-way and 8 joint-coding conditions at 0°, 45° and 90°, each for two utterances. They are excerpts of the outputs analysed in the article, at grid offset 0, at each codec's own sampling rate, with one gain per scene. The reverberant CEC2 scenes are not included, because no licence for redistributing their audio was found. The measured values shown with each condition are in <a href="data/demo_cues.json">demo_cues.json</a>.</p>
 
 <h2>Code</h2>
-<p>The scripts that render the scenes, run the codecs and compute every metric will be released with the article. LC3plus is not redistributed: it is built from the ETSI reference code (TS 103 634). EnCodec and DAC are used through their public Python packages and checkpoints.</p>
+<p>The code that renders the scenes, runs the codecs and computes every number in the article, with the per-scene result tables, is archived at Zenodo, <a href="https://doi.org/10.5281/zenodo.25537398">doi:10.5281/zenodo.25537398</a>. The EARS corpus and the MMHR-HRIR database are public; the EnCodec, DAC and Lyra models are the public checkpoints released by their authors. LC3 ran through the open-source liblc3 v1.1.3; LC3plus is not redistributed and is available from ETSI (TS 103 634).</p>
 </article>
 </main>
 
