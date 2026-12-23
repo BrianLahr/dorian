@@ -9,7 +9,7 @@ material), `demo.html` + `demo.js` (A/B listening for every codec, rate and azim
 
 1. Audio (on RTX-B, with the project venv): `python tools/export_site_audio.py <out dir>` reads the saved
    outputs under `results/ieee_access_pe/` and writes `audio/*.flac` and `audio_manifest.json`
-   (2 utterances; dual-mono at 7 azimuths, one-way and joint coding at 0/45/90°; one gain per scene).
+   (2 utterances; dual-mono at 7 azimuths, one-way and joint coding at 0/45/90°; one gain per scene, after a per-rate level alignment to the 48 kHz reference; see tools/export_site_audio.py).
    The reverberant CEC2 scenes are not exported (no licence for redistributing their audio was found).
 2. Data: copy the CSVs listed in `data.html` from `results/ieee_access_pe/rev31/`, `rev3/`, `dorian_quality/`
    and `c1_lateral_rev/` into `data/` (file name = `<folder>_<file>`).
