@@ -34,7 +34,7 @@ for r in csv.DictReader(open(f"{SITE}/data/supp_S3-13_oneway.csv")):
 for r in ow:
     for i in (1, 2, 3): r[i] = r[i].replace("-", "−")
 head = ["Codec (per ear)"] + [f"{m}<br><small>{s}</small>" for m in ("IC 1.5–4k", "env. ratio", "|ILD| 4–8k (dB)", "|ITD| &lt;0.7k (µs)", "lat. (°)") for s in ("B", "I", "C")]
-OW = table(head, ow, "Table S3.13 · One-way link: only the ipsilateral (I) or only the contralateral (C) ear coded, versus both ears coded (B), at the same per-ear setting. Means over 140 scenes. Opus without suffix: <code>voip</code> application. lat.: predicted envelope lateralization error for |az| ≤ 60° (median). <a href=\"data/supp_S3-13_oneway.csv\">CSV</a>.")
+OW = table(head, ow, "Table S3.13 · One-way link: only the ipsilateral (I) or only the contralateral (C) ear coded, versus both ears coded (B), at the same per-ear setting. Means over 140 scenes. Opus without suffix: <code>voip</code> application. lat.: predicted envelope lateralization error for |az| ≤ 60° (mean absolute error). <a href=\"data/supp_S3-13_oneway.csv\">CSV</a>.")
 out = tpl.replace("{{INTRO}}", intro).replace("{{TAB_M1}}", M1).replace("{{TAB_M2}}", M2).replace("{{TAB_M3}}", M3).replace("{{TAB_OW}}", OW)
 assert "{{" not in out
 open(f"{SITE}/index.html", "w", encoding="utf-8").write(out)

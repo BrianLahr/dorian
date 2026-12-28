@@ -11,10 +11,10 @@ const FAMILY = {
   'LC3 at 48 kHz': 'Controls outside the profile: LC3 at 48 kHz, as LC3plus. At equal rate the two were equivalent (Supp. S3.19).',
   'Opus': 'libopus 1.6.1, voip application, 20-ms frames, constant bitrate; 6 kbit/s is narrowband (4 kHz band) and 12 kbit/s wideband. Its ILD above 4 kHz failed at 24 and 32 kbit/s.',
   'Opus, 8 kHz band': 'Opus at 24 and 32 kbit/s held to the wideband (8 kHz) band, to separate the rate from the band.',
-  'G.722': '16 kHz, no frames. The best-kept timing cues of all codecs; its band ends above 7 kHz, where the per-band ILD fails.',
+  'G.722': '16 kHz, no frames. The best-kept timing cues of all codecs, with the per-band ILD within tolerance as well.',
   'DAC 24 kHz': 'Non-causal, hop 13.3 ms. 3, 6 and 12 kbit/s keep the first 4, 8 and 16 codebooks of the 24-kbit/s model (Supp. S3.10).',
   'DAC 44.1 kHz': 'Hop 11.6 ms. 7.75 kbit/s is the highest rate of the model; 2.58 and 5.17 kbit/s keep its first 3 and 6 codebooks.',
-  'EnCodec': 'Causal 24 kHz model, hop 13.3 ms. Pulls the envelope ITD towards zero at every rate (ratio 0.20–0.50).',
+  'EnCodec': 'Causal 24 kHz model, hop 13.3 ms. Pulls the envelope ITD towards zero at every rate (ratio 0.35–0.60).',
   'Lyra': 'Lyra v2 (TensorFlow Lite models of the reference library), 16 kHz, 20-ms frames. Kept no cue at any rate and decorrelated the ears below 500 Hz as well (Supp. S3.18).',
 };
 const GROUPNOTE = {
@@ -231,7 +231,7 @@ const OW = [
 ];
 function renderOneway(cond, e) {
   $('cueTitle').textContent = 'Measured for this link';
-  $('cueHelp').textContent = `Means over the 140 scenes and all azimuths (Table S3.13); predicted envelope lateralization error for azimuths up to 60° (median) ${e.oneway.lat == null ? 'not computed' : `${e.oneway.lat.toFixed(1)}° (both ears coded: ${e.both.lat.toFixed(1)}°)`}. Each card compares with the same codec coding both ears.`;
+  $('cueHelp').textContent = `Means over the 140 scenes and all azimuths (Table S3.13); predicted envelope lateralization error for azimuths up to 60° (mean absolute error) ${e.oneway.lat == null ? 'not computed' : `${e.oneway.lat.toFixed(1)}° (both ears coded: ${e.both.lat.toFixed(1)}°)`}. Each card compares with the same codec coding both ears.`;
   $('sparkBox').hidden = true;
   $('cueGrid').replaceChildren(...OW.map(q => {
     const d = document.createElement('div'); d.className = 'cue';

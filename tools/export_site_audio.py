@@ -2,12 +2,10 @@
 
 Saved outputs at grid offset 0 of the main campaign, the DAC rate ladder, the one-way link and the
 joint-coding runs, written as 16-bit FLAC at the codec's sampling rate. All conditions of a scene
-share one gain (level-faithful A/B), after a level alignment per sampling rate: the campaign set
-the speech level before an HRIR convolution done at the codec rate without rescaling the resampled
-HRIR, so a codec at fs had ear signals 20*log10(fs/48k) dB below the 48 kHz scenes (24 kHz: -6 dB,
-16 kHz: -9.5 dB). Each coded signal is multiplied by 48000/fs, the gain the resampled HRIR lacked,
-so its band plays at the level of the 48 kHz reference and only the level change the codec itself
-made remains. Main campaign: 2 utterances x 7 azimuths; one-way and joint:
+share one gain (level-faithful A/B). ROOT is the mirror with the level-corrected runs: below 48 kHz
+every scene was rendered with --level = -26 + 20*log10(48000/fs), so the ear signals entered each
+codec at the level of the 48 kHz scenes and need no further gain. The script stops if a run below
+48 kHz is still the uncorrected original. Main campaign: 2 utterances x 7 azimuths; one-way and joint:
 2 utterances x 3 azimuths. The reverberant CEC2 scenes are not exported (no data licence stated).
 """
 from __future__ import annotations
@@ -16,7 +14,8 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
-ROOT = Path(r"D:\brian\Python\paper-ieee-access-2027\results\ieee_access_pe")
+ORIG = Path(r"D:\brian\Python\paper-ieee-access-2027\results\ieee_access_pe")
+ROOT = Path(r"D:\brian\Python\claude_levelfix\root")
 OUT = Path(sys.argv[1])
 UTTS = (0, 11)
 AZ_ALL = (0, 15, 30, 45, 60, 75, 90)
@@ -111,12 +110,16 @@ def fs_of(p: Path) -> int:
     raise KeyError(f"fs of {p}: {list(meta.get('codecs', meta.get('schemes', {})))[:8]}")
 
 
-def level_fix(fs_set):
-    """{(fs, u, az): gain} = 48000 / fs, the factor the resampled HRIR lacked (relative to the
-    48 kHz scenes). A ratio of scene RMS values would also restore the energy above fs/2, which a
-    scene at fs cannot contain, so the exact sampling-rate ratio is used, as in the level-corrected
-    campaigns (--level = -26 + 20*log10(48000/fs))."""
-    return {(fs, u, az): 48000.0 / fs for fs in fs_set for u in UTTS for az in AZ_ALL}
+def check_corrected(rel, z, fs):
+    """A run below 48 kHz must differ from the uncorrected original, by about 48000/fs in level."""
+    if fs == 48000:
+        return
+    k = pick(z, 0, 45)
+    a, b = z[k].astype(np.float64), np.load(ORIG / rel)[k].astype(np.float64)
+    d = 20 * np.log10(np.sqrt((a ** 2).mean() / (b ** 2).mean()))
+    print(f"  {rel}: {d:+.2f} dB against the original (nominal {20 * np.log10(48000 / fs):+.2f})", flush=True)
+    if abs(d) < 0.3:
+        raise SystemExit(f"{rel}: not the level-corrected run")
 
 
 def main():
@@ -125,17 +128,13 @@ def main():
     for c in C:
         p = ROOT / c["rel"]
         z = np.load(p); fs = fs_of(p); fsd[c["id"]] = fs
+        check_corrected(c["rel"], z, fs)
         azs = AZ_ALL if c["id"] == "ref" else c["az"]
         for u in UTTS:
             for az in azs:
                 y = z[pick(z, u, az)].astype(np.float64)
                 data[(c["id"], u, az)] = y[:, : int(4.0 * fs)]
         print(c["id"], fs, flush=True)
-    fix = level_fix(set(fsd.values()))
-    for (i, u, az), y in data.items():
-        data[(i, u, az)] = y * fix[(fsd[i], u, az)]
-    for (fs, u, az), g in sorted(fix.items()):
-        if az == 45: print(f"level fix fs={fs} u={u} az=45: {20 * np.log10(g):+.2f} dB")
     files = {}
     for u in UTTS:
         for az in AZ_ALL:

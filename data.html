@@ -7,7 +7,7 @@
 <meta name="description" content="Summary tables behind every result of the study, as CSV files.">
 <link rel="icon" href="media/dorian-icon.svg" type="image/svg+xml">
 <title>Data and reproducibility · Interaural Cue Distortion in Independently Coded Binaural Speech · DORIAN · GMETA Audio</title>
-<link rel="stylesheet" href="style.css?v=20261223">
+<link rel="stylesheet" href="style.css?v=20261228">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,14 +26,14 @@
 <article class="wrap downloads">
 <p class="kicker">Supplementary material</p>
 <h1>Data and reproducibility</h1>
-<p>Each row in these files summarizes coded binaural scenes: 20 EARS utterances from 10 speakers at 7 azimuths, coded at 16 grid offsets at −26 dBFS unless a file says otherwise. Confidence intervals come from a bootstrap that resamples speakers, because the scenes share speakers and utterances. The section numbers refer to the supplementary material (S) and the main text (M). The complete per-scene tables and the code are archived at Zenodo, <a href="https://doi.org/10.5281/zenodo.25537398">doi:10.5281/zenodo.25537398</a>.</p>
+<p>Each row in these files summarizes coded binaural scenes: 20 EARS utterances from 10 speakers at 7 azimuths, coded at 16 grid offsets with the speech at −26 dBFS and the same ear level at every sampling rate unless a file says otherwise. Confidence intervals come from a bootstrap that resamples speakers, because the scenes share speakers and utterances. The section numbers refer to the supplementary material (S) and the main text (M). The complete per-scene tables and the code are archived at Zenodo, <a href="https://doi.org/10.5281/zenodo.25537398">doi:10.5281/zenodo.25537398</a>.</p>
 
 <h2>Main campaign and cue fidelity</h2>
 <ul>
 <li><a download href="data/rev31_campaign_by_azimuth.csv">Per-band cues by codec and azimuth, all codecs (Table M1, Fig. M1, S3.1)</a></li>
 <li><a download href="data/rev31_speaker_t.csv">Speaker means with t intervals over the 10 speakers (S3.1)</a></li>
 <li><a download href="data/rev31_pair_tost.csv">Paired codec comparisons and equivalence tests (S3.1, S3.19)</a></li>
-<li><a download href="data/rev3_vgrid.csv">Share of variance carried by the grid offset, V<sub>grid</sub> (Table M1, S3.2)</a></li>
+<li><a download href="data/rev3_vgrid.csv"><span>Share of variance carried by the grid offset, V<sub>grid</sub> (Table M1, S3.2)</span></a></li>
 <li><a download href="data/rev3_refcoh_by_az.csv">Coherence of the uncoded references by azimuth (S3.10)</a></li>
 <li><a download href="data/rev31_jnd_cells.csv">Share of cases within tolerance per codec, rate, cue and azimuth, with bootstrap shares (Table M2, S3.10)</a></li>
 <li><a download href="data/rev31_jnd_minrate.csv">Lowest passing rate per cue, midline, scaled and at 0° (Table M2, S3.10)</a></li>
@@ -71,7 +71,7 @@
 </ul>
 
 <h2>Listening examples</h2>
-<p>The <a href="demo.html#listen">demonstration</a> plays 674 FLAC files listed in <a href="audio_manifest.json">audio_manifest.json</a>: the reference and all 30 dual-mono conditions of the campaign and its rate ladders at 7 azimuths, and 32 one-way and 8 joint-coding conditions at 0°, 45° and 90°, each for two utterances. They are excerpts of the outputs analysed in the article, at grid offset 0, at each codec's own sampling rate, with one gain per scene, after raising each codec's excerpt by 48 kHz over the codec's rate, the gain the resampled HRIR lacked (+6.02 dB at 24 kHz, +9.54 dB at 16 kHz, +0.74 dB at 44.1 kHz). This undoes a level offset of the campaign, where the HRIR convolution at the codec's rate lowered the ear signals of the lower-rate codecs; the analysed outputs in the archive keep that offset. The reverberant CEC2 scenes are not included, because no licence for redistributing their audio was found. The measured values shown with each condition are in <a href="data/demo_cues.json">demo_cues.json</a>.</p>
+<p>The <a href="demo.html#listen">demonstration</a> plays 674 FLAC files listed in <a href="audio_manifest.json">audio_manifest.json</a>: the reference and all 30 dual-mono conditions of the campaign and its rate ladders at 7 azimuths, and 32 one-way and 8 joint-coding conditions at 0°, 45° and 90°, each for two utterances. They are excerpts of the outputs analysed in the article, at grid offset 0, at each codec's own sampling rate, with one gain per scene. The scenes of every codec were rendered at the same ear level, whatever its sampling rate, so no further level alignment is needed. The reverberant CEC2 scenes are not included, because no licence for redistributing their audio was found. The measured values shown with each condition are in <a href="data/demo_cues.json">demo_cues.json</a>.</p>
 
 <h2>Code</h2>
 <p>The code that renders the scenes, runs the codecs and computes every number in the article, with the per-scene result tables, is archived at Zenodo, <a href="https://doi.org/10.5281/zenodo.25537398">doi:10.5281/zenodo.25537398</a>. The EARS corpus and the MMHR-HRIR database are public; the EnCodec, DAC and Lyra models are the public checkpoints released by their authors. LC3 ran through the open-source liblc3 v1.1.3; LC3plus is not redistributed and is available from ETSI (TS 103 634).</p>
